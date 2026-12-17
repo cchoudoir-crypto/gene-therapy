@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gene Therapy Review</title>
+<meta name="claude:search" content="Student review app for PLTW Medical Interventions Activity 2.2.1, Gene Therapy. Students work through three learning targets at Recall, Apply, and Analyze levels with instant answer checking, and use three simulations: build a viral vector, match a vector to a patient, and edit a gene with CRISPR-Cas9. Includes a results page with self-ratings and a report to copy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Familjen+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Same review tool as Good Vibrations and Copying & Testing Our Genes. Raspberry accent for the gene therapy unit. */
+:root{
+  --paper:#f8f5f6;--surface:#fff;--ink:#2a1620;--muted:#6e5a64;--line:#e6dbe0;--line-strong:#b39ba7;
+  --grid:#eee5e9;--band:#f6eff2;--accent:#a3285f;--accent-soft:#f9e5ee;--on-accent:#fff;--gene:#1c7a78;--virus:#c76a12;--helper:#3d62b8;
+  --good:#1d7a4c;--good-soft:#e1f2e8;--bad:#b0361e;--bad-soft:#f8e5df;
+  --f-display:"Familjen Grotesk","Segoe UI",system-ui,sans-serif;--f-body:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#181014;--surface:#231820;--ink:#f5e9ee;--muted:#b9a3ad;--line:#3d2b35;--line-strong:#6f5562;
+  --grid:#30222a;--band:#2b1e26;--accent:#f291bb;--accent-soft:#45202f;--on-accent:#2a0f1b;--gene:#5cc7c3;--virus:#f0a456;--helper:#93b1f5;
+  --good:#52c48c;--good-soft:#163a2a;--bad:#f2876e;--bad-soft:#3d221b;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#181014;--surface:#231820;--ink:#f5e9ee;--muted:#b9a3ad;--line:#3d2b35;--line-strong:#6f5562;
+  --grid:#30222a;--band:#2b1e26;--accent:#f291bb;--accent-soft:#45202f;--on-accent:#2a0f1b;--gene:#5cc7c3;--virus:#f0a456;--helper:#93b1f5;
+  --good:#52c48c;--good-soft:#163a2a;--bad:#f2876e;--bad-soft:#3d221b;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--f-body);padding:env(safe-area-inset-top,0px) max(16px,env(safe-area-inset-right,0px)) 48px max(16px,env(safe-area-inset-left,0px))}
+.wrap{max-width:880px;margin:0 auto}
+header{padding-block:28px 8px}
+.eyebrow{font:600 13px/1.2 var(--f-display);color:var(--accent)}
+h1{font:700 clamp(30px,5vw,42px)/1.05 var(--f-display);margin:8px 0 10px;letter-spacing:-.01em;text-wrap:balance}
+.std{color:var(--muted);max-width:66ch;margin:0}.std b{color:var(--ink)}
+button{font:inherit;color:inherit;background:none;border:0;text-align:left;cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+nav.lt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:22px 0 0}
+nav.lt button{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;min-width:0}
+nav.lt button[aria-selected="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.ltk{font:600 12px/1 var(--f-mono);color:var(--accent)}.ltn{font:600 15px/1.2 var(--f-display);overflow-wrap:anywhere}
+.meter{display:block;height:5px;border-radius:3px;background:var(--grid);overflow:hidden;margin-top:auto}
+.meter i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+@media (max-width:620px){nav.lt{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.lthead{margin:30px 0 14px}.lthead h2{font:700 26px/1.15 var(--f-display);margin:4px 0 6px;text-wrap:balance}
+.lthead p{margin:0;color:var(--muted);max-width:64ch}
+.lv{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 20px;padding:4px;background:var(--surface);border:1px solid var(--line);border-radius:12px;width:fit-content;max-width:100%}
+.lv button{padding:10px 14px;border-radius:8px;font:600 14px/1.2 var(--f-display);display:flex;align-items:center;gap:8px}
+.lv button[aria-selected="true"]{background:var(--accent);color:var(--on-accent)}.lv small{font:400 13px var(--f-mono)}
+.qs{display:flex;flex-direction:column;gap:16px}
+.q,.ref,.rescard{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px;min-width:0}
+.qhead{display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.qnum{font:600 13px/1 var(--f-mono);background:var(--accent-soft);color:var(--accent);border-radius:6px;padding:5px 8px}
+.qtype{font:600 13px/1 var(--f-display);color:var(--muted)}
+.qstat{margin-left:auto;font:600 13px/1 var(--f-display)}.qstat.ok{color:var(--good)}.qstat.no{color:var(--bad)}
+.prompt{margin:0 0 14px;font-size:17px;max-width:68ch}
+.fig{margin:4px 0 16px}.fig svg{display:block;width:100%;height:auto;max-width:640px}
+.opts{display:grid;gap:8px}
+.opt{border:1px solid var(--line);border-radius:10px;padding:11px 14px;display:flex;gap:12px;align-items:flex-start;min-width:0;width:100%}
+.opt:hover:not([disabled]){border-color:var(--accent);background:var(--accent-soft)}
+.opt .k{font:600 13px/1.8 var(--f-mono);color:var(--muted);flex:none}.opt[disabled]{cursor:default;color:var(--ink)}
+.opt.right{border-color:var(--good);background:var(--good-soft)}.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.fb{margin-top:12px;padding:12px 14px;border-radius:10px;background:var(--band);font-size:15px}.fb b{font-family:var(--f-display)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.btn{font:600 15px/1 var(--f-display);padding:14px 16px;border-radius:9px;background:var(--accent);color:var(--on-accent)}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--line-strong)}.btn:hover{filter:brightness(1.08)}.btn[disabled]{opacity:.45;cursor:default}
+textarea,input[type=text],select{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line-strong);border-radius:8px;padding:9px 11px;max-width:100%}
+textarea{width:100%;min-height:104px;resize:vertical}
+select.right{border-color:var(--good);box-shadow:0 0 0 2px var(--good-soft)}select.wrong{border-color:var(--bad);box-shadow:0 0 0 2px var(--bad-soft)}
+.model{margin-top:12px;border:1px dashed var(--line-strong);border-radius:10px;padding:14px}.model h4{margin:0 0 6px;font:600 15px var(--f-display)}
+.checks{display:grid;gap:8px;margin:10px 0 0;padding:0;list-style:none}.checks label{display:flex;gap:8px;align-items:flex-start}.checks input{margin-top:5px;accent-color:var(--accent)}
+.tbl{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px/1.25 var(--f-display);color:var(--muted)}
+.fix{display:block;font-size:13px;color:var(--good);margin-top:4px}
+.order{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.order li{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-width:0}
+.order .t{flex:1;min-width:0}.order .pos{font:600 13px var(--f-mono);color:var(--muted);width:20px;flex:none}
+.order li.right{border-color:var(--good);background:var(--good-soft)}.order li.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.mv{width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--line-strong);border-radius:8px;flex:none;padding:0}.mv[disabled]{opacity:.3;cursor:default}
+.note{color:var(--muted);font-size:14.5px}
+.ref h3,.rescard h3{margin:0 0 8px;font:700 18px var(--f-display)}.ref ul{margin:0 0 16px;padding-left:20px;display:grid;gap:4px}
+/* simulations */
+.stage{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.stage button{font:600 13px/1.2 var(--f-display);padding:10px 11px;border-radius:8px;border:1px solid var(--line)}
+.stage button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:10px;min-width:0}.box svg{display:block;width:100%;height:auto}
+.desc{margin:12px 0 0;max-width:68ch}.desc b{font-family:var(--f-display)}
+.pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:14px}.pick label{display:grid;gap:4px;font:600 14px var(--f-display)}.pick select{width:100%}
+@media (max-width:560px){.pick{grid-template-columns:minmax(0,1fr)}.q,.ref,.rescard{padding:16px}}
+.case{background:var(--band);border-radius:10px;padding:12px 14px;margin-bottom:12px}
+.fits{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.fits li{display:grid;grid-template-columns:74px minmax(0,1fr);gap:12px;padding:8px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.tag{font:600 13px/1 var(--f-display);padding:6px 0;border-radius:6px;text-align:center}
+.tag.g{background:var(--good-soft);color:var(--good)}.tag.b{background:var(--bad-soft);color:var(--bad)}.tag.m{background:var(--band);color:var(--muted)}
+.dna{overflow-x:auto;padding:14px 10px}
+.st{display:flex;width:max-content;margin:0 auto;align-items:center;font:600 16px/1 var(--f-mono)}
+.st .e{width:104px;font:600 13px var(--f-display);color:var(--muted);flex:none}
+.st .b{width:21px;text-align:center;padding:6px 0;flex:none;border-radius:4px}
+.st .b.mut{background:var(--bad-soft);color:var(--bad)}.st .b.fixd{background:var(--good-soft);color:var(--good)}.st .b.gd{color:var(--helper)}.st .b.new{background:var(--accent-soft);color:var(--accent)}
+.st .cut{width:26px;flex:none;border-inline:2px dashed var(--bad);height:28px;margin-inline:3px}
+.res{display:grid;gap:16px}
+.lvrow{display:grid;grid-template-columns:72px minmax(0,1fr) 64px;gap:12px;align-items:center;margin:8px 0;font-size:15px}.lvrow .meter{height:8px;margin:0}.lvrow .sc{font:600 13px var(--f-mono);text-align:right}
+.rates{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px;font-size:15px}.rates label{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+pre.out{white-space:pre-wrap;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px;font:13.5px/1.5 var(--f-mono);margin:10px 0 0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="eyebrow">PLTW Medical Interventions, Activity 2.2.1</div>
+  <h1>Gene Therapy Review</h1>
+  <p class="std"><b>Standard:</b> Students will complete a simulation on gene therapy. Work through each learning target from Recall to Analyze. Answers check instantly, and your progress is saved on this device.</p>
+  <nav class="lt" id="ltnav" role="tablist" aria-label="Learning targets"></nav>
+</header>
+<main id="main"></main>
+</div>
+<script>
+/* ---------- state ---------- */
+const KEY='mi-gene-therapy-review-v1';
+const fresh=()=>({r:{},d:{},t:{},o:{},rev:{},rate:{},sim:{},name:'',view:'lt1',lvl:{}});
+let S=fresh();
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)S=Object.assign(S,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- practice data figure ---------- */
+const LIVER=[{n:'AAV',v:[38,62,64,63,61],dy:0},{n:'Adenovirus',v:[71,60,29,11,6],dy:-8},{n:'Liposome',v:[8,5,3,2,1],dy:8}],DAYS=[2,14,28,42,56];
+const CHART=(()=>{const x=d=>54+d/56*440,y=v=>250-v/80*200;let s='<svg viewBox="0 0 640 310" role="img" aria-label="Line graph of the percentage of liver cells making the working enzyme over 56 days for AAV, adenovirus, and liposome"><g font-family="var(--f-body)" font-size="14" fill="var(--ink)"><text x="10" y="20" font-weight="700">Liver cells making the working enzyme (%)</text>';
+ for(const v of[0,20,40,60,80])s+=`<line x1="54" x2="494" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="44" y="${y(v)+5}" text-anchor="end">${v}</text>`;
+ for(const d of DAYS)s+=`<text x="${x(d)}" y="272" text-anchor="middle">${d}</text>`;
+ s+='<text x="274" y="298" text-anchor="middle">Days after treatment</text>';
+ const col=['var(--gene)','var(--virus)','var(--helper)'],dash=['','9 5','2 5'];
+ LIVER.forEach((l,i)=>{s+=`<polyline fill="none" stroke="${col[i]}" stroke-width="3" stroke-dasharray="${dash[i]}" points="${l.v.map((v,k)=>x(DAYS[k])+','+y(v)).join(' ')}"/>`+l.v.map((v,k)=>`<circle cx="${x(DAYS[k])}" cy="${y(v)}" r="5" fill="${col[i]}"><title>${l.n}, day ${DAYS[k]}: ${v}%</title></circle>`).join('')+`<text x="506" y="${y(l.v[4])+5+l.dy}" font-weight="700">${l.n}</text>`});
+ return s+'</g></svg><div class="tbl"><table><tr><th>Vector</th><th>Immune signal score (0 to 100)</th></tr><tr><td>AAV</td><td>12</td></tr><tr><td>Adenovirus</td><td>85</td></tr><tr><td>Liposome</td><td>6</td></tr></table></div><p class="note" style="margin:8px 0 0">Sample data for practice. Liver cells rarely divide.</p>'})();
+
+/* ---------- content ---------- */
+const LT=[
+{key:'lt1',title:'What gene therapy is',target:'I can define gene therapy and describe the general process and goals.',levels:[
+ [
+  {type:'mc',prompt:'Which sentence best defines gene therapy?',o:['Reading a person’s DNA to predict future disease','Growing new organs from a patient’s cells','Copying one gene millions of times in a tube','Modifying genes to relieve the symptoms of a genetic disorder'],a:3,e:'Gene therapy changes one or more genes. Reading DNA is sequencing or testing, and copying a gene is PCR.'},
+  {type:'mc',prompt:'Why can adding a working gene relieve the symptoms of a disorder?',o:['The cell destroys every copy of the faulty gene','The cell uses it to make a functional protein','The working gene finds and kills the cells that cause symptoms','The working gene blocks all other genes in the cell'],a:1,e:'Genes carry the instructions for proteins. A working gene lets the cell make the working protein it was missing.'},
+  {type:'table',prompt:'Match each gene therapy strategy to what it does.',cols:[{h:'What it does',o:['Adds a functional gene and leaves the faulty one in place','Shuts down a gene so its harmful protein is not made','Corrects the faulty gene so it makes a working protein']}],rows:[{l:'Insert',a:['Adds a functional gene and leaves the faulty one in place']},{l:'Disable',a:['Shuts down a gene so its harmful protein is not made']},{l:'Repair',a:['Corrects the faulty gene so it makes a working protein']}]},
+  {type:'mc',prompt:'What is the job of a vector?',o:['To deliver genetic material into cells','To cut out a mutation','To copy the patient’s DNA before testing','To block the immune system'],a:0,e:'A vector is a delivery vehicle. Viruses are the main vectors used in human gene therapy trials. Plasmids and liposomes are non-viral vectors.'},
+  {type:'table',prompt:'Sort each description: in vivo or ex vivo?',cols:[{h:'Type of therapy',o:['In vivo','Ex vivo']}],rows:[{l:'The vector goes directly into the patient',a:['In vivo']},{l:'Cells are removed, treated in a lab, and returned',a:['Ex vivo']},{l:'Cells can be checked before the patient receives them',a:['Ex vivo']},{l:'The patient gets the benefit sooner',a:['In vivo']}],explain:'Ex vivo means “outside the living body.” It takes longer, but scientists can target and test the cells first.'},
+  {type:'mc',prompt:'Which list contains only non-viral vectors?',o:['Adenovirus and AAV','Retrovirus and liposome','Plasmid and liposome','Lentivirus and plasmid'],a:2,e:'Plasmids are small circles of DNA. Liposomes are tiny lipid spheres that carry DNA. Both enter cells less effectively than viruses do.'}
+ ],
+ [
+  {type:'vecbuild',prompt:'Build a vector. Step through how scientists turn a virus into a delivery vehicle for a working gene. Watch which genes are inside the virus at each step.'},
+  {type:'order',prompt:'Put the steps for making and using a viral vector in order.',items:['Remove the genes that let the virus replicate and cause disease','Insert the functional human gene into the viral genome','Grow the modified virus in cells along with a helper virus','Collect the modified viruses','Test whether the vector works in cells from the patient','Give the vector to the patient'],seed:[2,5,0,4,1,3]},
+  {type:'table',prompt:'Name the strategy used in each case.',cols:[{h:'Strategy',o:['Insert','Disable','Repair']}],rows:[{l:'A spray delivers a working CFTR gene to lung cells. The mutated CFTR gene is still there.',a:['Insert']},{l:'A wrong base in an eye gene is changed back to the correct base.',a:['Repair']},{l:'A gene that makes a clumping brain protein is turned off.',a:['Disable']},{l:'Blood stem cells receive an extra, working copy of a gene.',a:['Insert']}]},
+  {type:'mc',prompt:'A lab removed the replication genes from a virus. Now the virus will not multiply in the cell culture. What should the lab add?',o:['A helper virus with the missing genes','A second copy of the working human gene','An antibiotic that targets bacteria','Cas9 and a guide RNA'],a:0,e:'The modified virus cannot make copies of itself. A helper virus supplies the functions needed to copy the modified virus in the lab.'},
+  {type:'mc',prompt:'Why are the replication genes left out of the vector that goes into the patient?',o:['The patient’s cells would reject the human gene','The virus could not leave the syringe','The virus could multiply and cause disease','The virus would otherwise be too small to carry a human gene'],a:2,e:'The goal is for the virus to deliver its cargo once, without spreading or making the patient sick.'},
+  {type:'short',prompt:'In your own words, describe the general process of gene therapy, from finding the gene to treating the patient.',model:'Scientists identify the faulty gene and the tissue it affects. They choose a vector that can carry the gene into that tissue. They remove the virus’s disease-causing genes and insert the working human gene. They grow copies of the vector with a helper virus, collect them, and test them on cells. Then they deliver the vector to the patient, whose cells use the new gene to make a working protein.',pts:['Identifies the faulty gene and the affected tissue','Prepares a vector by removing disease-causing genes and adding the working gene','Tests the vector in cells before treating the patient','Ends with the patient’s cells making a working protein']}
+ ],
+ [
+  {type:'mc',prompt:'A mutated gene makes a protein that poisons nerve cells. Researchers insert a normal copy of the gene, but patients do not improve. What is the best explanation?',o:['Nerve cells do not contain DNA','Normal genes cannot be carried by a vector','Inserted genes always take several years to start making any protein','The mutated gene still makes the toxic protein'],a:3,e:'Insert works best when a protein is missing. When a gene makes a harmful protein, the gene needs to be disabled or repaired.'},
+  {type:'mc',prompt:'In cell testing, a vector enters 90% of patient cells, but none of them make the new protein. What should the team conclude?',o:['The vector is working and is ready for patients','It delivers well, but the inserted gene is not working','The patient’s cells must not have had the mutation after all','The vector cannot enter this type of cell and must be replaced'],a:1,e:'Entering the cell is only half the job. The cell must also read the gene and make the functional protein. This is why efficacy testing comes before treatment.'},
+  {type:'mc',prompt:'A drug helps the faulty CFTR protein work better, and patients take it every day. A gene therapy delivers a working CFTR gene. What is the main difference in their goals?',o:['Gene therapy targets the DNA instructions; the drug acts on the protein','The drug permanently changes the patient’s DNA; the gene therapy changes only the finished protein','Both treatments replace the patient’s damaged lung tissue with healthy new cells','The gene therapy only treats symptoms; the drug is a cure'],a:0,e:'DNA → mRNA → protein. Gene therapy acts at the start of that chain. A protein drug acts at the end, so it must be taken again and again.'},
+  {type:'short',prompt:'A patient has a blood disorder. Would you recommend in vivo or ex vivo gene therapy? Defend your choice with one advantage, and name one drawback.',model:'Ex vivo is a strong choice, because blood stem cells can be removed, treated, and returned. The team can be sure the vector reaches the right cells and can test them first, and an immune response is less likely. The drawback is that the patient has to wait longer for the benefit.',pts:['States a clear choice','Gives an advantage that fits the choice','Connects the choice to blood cells, which can be removed and returned','Names a real drawback']}
+ ]
+]},
+{key:'lt2',title:'Candidates and vectors',target:'I can identify good candidates for gene therapy, identify possible viral vectors for treatment, and discuss advantages and disadvantages of viral vectors.',levels:[
+ [
+  {type:'ref'},
+  {type:'mc',prompt:'Which feature makes a disease a better candidate for gene therapy?',o:['It is caused by many genes and by diet','It already has a safe, effective treatment','It is caused by one known gene','It is caused by a bacterial infection'],a:2,e:'Good candidates are single-gene disorders with a known gene, no effective treatment, and a tissue that can be reached.'},
+  {type:'table',prompt:'Is each condition a good candidate for gene therapy?',cols:[{h:'Good candidate?',o:['Yes','No']}],rows:[{l:'A single-gene enzyme disorder with no treatment',a:['Yes']},{l:'Heart disease linked to many genes, smoking, and diet',a:['No']},{l:'Strep throat',a:['No']},{l:'An inherited blindness caused by one known gene in the retina',a:['Yes']},{l:'An inherited disorder whose gene is still unknown',a:['No']}]},
+  {type:'mc',prompt:'Which vector can enter only cells that are dividing?',o:['Adenovirus','Retrovirus','Herpes simplex virus','Lentivirus'],a:1,e:'Retroviruses need a dividing cell to get their genetic material to the genome. That makes them a poor choice for lung, nerve, or retinal cells.'},
+  {type:'mc',prompt:'Which vector is best known for triggering a strong immune response?',o:['AAV','Herpes simplex virus','Lentivirus','Adenovirus'],a:3,e:'Adenoviruses cause illnesses like the common cold, so the immune system recognizes and attacks them.'},
+  {type:'mc',prompt:'Why are lungs easier to treat with gene therapy than the digestive system?',o:['Lungs are open to the air, so an inhaled spray can reach them','Lung cells have no immune cells near them to attack the vector','Lung cells divide faster than any other cells','Digestive cells do not use genes, so gene therapy could never help them'],a:0,e:'An inhaler or nebulizer can deliver the vector right to the lung surface. Reaching the affected digestive tissue is harder.'}
+ ],
+ [
+  {type:'match',prompt:'Vector matchmaker. Choose a patient and a vector, then see how well they fit. Try to find the best vector for each one.'},
+  {type:'mc',prompt:'Cystic fibrosis: the CFTR coding sequence is 4,443 base pairs, and lung cells rarely divide. The team wants a low immune response. Which vectors fit best?',o:['Retrovirus or herpes simplex virus','Adenovirus or retrovirus','Liposome or plasmid','AAV or lentivirus'],a:3,e:'Both enter non-dividing cells, cause little immune response, and can carry the gene. AAV is a tight fit, since its limit is about 5,000 base pairs.'},
+  {type:'mc',prompt:'Neurofibromatosis type 1 affects nerve tissue. The gene’s coding sequence is about 8,400 base pairs. Which viral vector can carry it and target that tissue?',o:['AAV','Adenovirus','Herpes simplex virus','Retrovirus'],a:2,e:'Herpes simplex virus targets the nervous system and holds about 20,000 base pairs. The other three hold 8,000 or fewer.'},
+  {type:'table',prompt:'Sort each fact about viral vectors: advantage or disadvantage?',cols:[{h:'Sort',o:['Advantage','Disadvantage']}],rows:[{l:'Viruses are naturally good at entering cells',a:['Advantage']},{l:'The body may attack the virus',a:['Disadvantage']},{l:'Some viruses target one type of tissue',a:['Advantage']},{l:'Each virus can hold only so much DNA',a:['Disadvantage']},{l:'DNA may be inserted in the middle of another gene',a:['Disadvantage']},{l:'Some viruses insert the gene for a long-lasting effect',a:['Advantage']}]},
+  {type:'mc',prompt:'A patient’s bone marrow stem cells will be treated. They divide constantly, and the gene must be passed to every new cell. What must the vector be able to do?',o:['Trigger a strong immune response','Insert the gene into the genome','Enter nerve cells','Carry at least 20,000 base pairs'],a:1,e:'When a cell divides, it copies its genome. A gene that is part of the genome gets copied too. A gene that floats separately is lost over time.'},
+  {type:'short',prompt:'What factors should scientists consider when they choose a vector? Name at least four.',model:'They should consider the size of the gene, the type of cell or tissue that needs it, whether those cells divide, how strong an immune response the vector causes, whether the vector inserts DNA into the genome, how well it enters cells, and how long the effect needs to last.',pts:['Size of the gene','Which tissue or cells need it, and whether they divide','Immune response','Insertion into the genome or how long the effect lasts']}
+ ],
+ [
+  {type:'mc',prompt:'Between which two measurements did the adenovirus results drop the most?',fig:CHART,o:['Day 2 and day 14','Day 14 and day 28','Day 28 and day 42','Day 42 and day 56'],a:1,e:'Adenovirus fell from 60% to 29%, a drop of 31 percentage points. The other drops were 11, 18, and 5.'},
+  {type:'mc',prompt:'Why did the liposome line stay low for the whole experiment?',fig:CHART,o:['Liposomes caused the strongest immune signal','Liposomes cannot carry any genes','Liposomes replicated inside the cells and killed most of them','Liposomes are not very effective at entering cells'],a:3,e:'The low values start on day 2, which points to poor delivery. The immune signal for liposomes was the lowest, so it was not the cause.'},
+  {type:'short',prompt:'Use the graph and the table. Which vector would you choose for a long-lasting liver treatment? Give one piece of evidence from each.',fig:CHART,model:'AAV is the best choice. On the graph, 61% of cells were still making the enzyme on day 56, compared with 6% for adenovirus and 1% for liposome. In the table, AAV’s immune signal was only 12, compared with 85 for adenovirus.',pts:['Chooses AAV','Uses numbers from the graph, such as 61% on day 56','Uses the immune score from the table','Compares AAV with another vector']},
+  {type:'mc',prompt:'In an early trial, a vector inserted the working gene next to a gene that controls cell growth. Some patients later developed leukemia. Which disadvantage does this show?',o:['The vector was too small to hold the gene','The vector entered only nerve cells','The vector inserted DNA randomly','The patients already had a treatment'],a:2,e:'Random insertion can switch on or disrupt nearby genes. This risk is one reason scientists want more precise tools, such as CRISPR-Cas9.'},
+  {type:'mc',prompt:'A child received an AAV treatment for growing liver tissue. Years later the benefit is fading. What is the most likely reason?',o:['AAV rarely inserts its DNA, so copies are lost as cells divide','AAV DNA turns back into an active virus that attacks the liver','The liver stopped using proteins once the child was older','The faulty gene repaired itself and shut off the added gene'],a:0,e:'In tissue that rarely divides, AAV can last for years. In a growing child, liver cells divide more often, so the added DNA gets spread thin.'},
+  {type:'short',prompt:'A classmate says, “It makes no sense to use viruses as medicine.” Write a response that explains an advantage and admits a disadvantage.',model:'Viruses are already built to get into cells and deliver genetic material, so they work better than plasmids or liposomes. Scientists remove the genes that make them replicate and cause disease. They are not perfect: the immune system may attack them, and some insert DNA at random places, which can disrupt other genes.',pts:['Explains that viruses are good at entering cells','Explains that the disease-causing genes are removed','Admits a real disadvantage']}
+ ]
+]},
+{key:'lt3',title:'CRISPR-Cas9',target:'I can explain how CRISPR-Cas9 works for gene editing and discuss its possible role in future genetic therapy.',levels:[
+ [
+  {type:'mc',prompt:'What does CRISPR-Cas9 let scientists do?',o:['Separate DNA fragments by their size','Change DNA at a chosen location','Copy RNA into protein','Grow viruses without any host cells'],a:1,e:'CRISPR-Cas9 is a genome editing tool. Scientists pick the DNA sequence they want to change.'},
+  {type:'table',prompt:'Match each part of genome editing to its job.',cols:[{h:'Job',o:['Finds and pairs with the target DNA','Cuts the DNA','Closes the cut in the DNA','Gives the cell a correct sequence to copy']}],rows:[{l:'Guide RNA',a:['Finds and pairs with the target DNA']},{l:'Cas9',a:['Cuts the DNA']},{l:'Cell’s repair enzymes',a:['Closes the cut in the DNA']},{l:'DNA template',a:['Gives the cell a correct sequence to copy']}]},
+  {type:'mc',prompt:'In nature, where does the CRISPR system come from?',o:['Viruses that infect lungs','Human white blood cells','Yeast','Bacteria'],a:3,e:'CRISPR refers to short, repeated DNA sequences in bacterial genomes. Bacteria use the system to recognize and cut viral DNA.'},
+  {type:'mc',prompt:'Cas9 is best described as',o:['an enzyme that cuts DNA','a vector that carries genes','a gene that causes disease','a strand of RNA that finds a sequence'],a:0,e:'Cas9 acts like a pair of scissors. The guide RNA tells it where to cut.'},
+  {type:'mc',prompt:'Who shared the 2020 Nobel Prize in Chemistry for developing CRISPR-Cas9 genome editing?',o:['James Watson and Francis Crick','Kary Mullis and Thomas Brock','Emmanuelle Charpentier and Jennifer Doudna','Joan Lau and Shoukhrat Mitalipov'],a:2,e:'Charpentier and Doudna showed how the bacterial system could be programmed to cut chosen DNA sequences.'},
+  {type:'table',prompt:'Traditional gene therapy (insert) or CRISPR-Cas9 repair?',cols:[{h:'Method',o:['Traditional','CRISPR-Cas9']}],rows:[{l:'Adds a working gene; the faulty gene stays',a:['Traditional']},{l:'Corrects the patient’s own gene in place',a:['CRISPR-Cas9']},{l:'Uses a guide RNA',a:['CRISPR-Cas9']},{l:'The new gene may land at a random place',a:['Traditional']}]}
+ ],
+ [
+  {type:'crispr',prompt:'CRISPR-Cas9 simulator. The red base is a mutation. Choose a guide RNA, make the cut, and decide how the cell repairs the DNA.'},
+  {type:'order',prompt:'Put the steps of CRISPR-Cas9 repair in order.',items:['Identify the sequence of the faulty gene','Design a guide RNA that matches that sequence','Deliver the guide RNA and Cas9 into the cell','The guide RNA pairs with the target DNA','Cas9 cuts both strands of the DNA','The cell repairs the cut, using a template with the correct sequence'],seed:[4,1,5,0,3,2]},
+  {type:'mc',prompt:'A lab has a CRISPR-Cas9 system that edits an eye gene. Now it wants to edit a muscle gene. What is the smallest change that will work?',o:['Use a different guide RNA','Use a different enzyme in place of Cas9','Use DNA from bacteria','Start over with a new system'],a:0,e:'The guide RNA sets the target. Scientists write a new guide sequence and keep the same Cas9, which is why CRISPR is fast and flexible.'},
+  {type:'mc',prompt:'Which disease is the strongest candidate for CRISPR-Cas9 treatment?',o:['Seasonal flu','Type 2 diabetes','A broken hip','Sickle cell disease'],a:3,e:'Sickle cell disease comes from one known gene, and blood stem cells can be removed, edited, and returned.'},
+  {type:'mc',prompt:'Cas9 cuts a gene, and the cell closes the cut without a template. A few bases are lost. What is the most likely result?',o:['The gene makes extra protein','The gene is perfectly corrected','The gene is disabled','The whole chromosome disappears'],a:2,e:'Losing a few bases usually scrambles the instructions after that point. This is useful when the goal is to turn off a harmful gene.'},
+  {type:'short',prompt:'Explain how CRISPR-Cas9 works to a student who has never heard of it. Include the words guide RNA, Cas9, and repair.',model:'Scientists design a guide RNA that matches the DNA sequence they want to change. The guide RNA pairs with that sequence and brings Cas9 to it. Cas9 cuts the DNA there. The cell then repairs the cut. The repair can disable the gene, or the cell can copy a template to correct the sequence.',pts:['The guide RNA matches and finds the target sequence','Cas9 cuts the DNA','The cell repairs the cut','The result can be a disabled gene or a corrected gene']}
+ ],
+ [
+  {type:'table',prompt:'Troubleshoot each experiment. What most likely went wrong?',cols:[{h:'Most likely cause',o:['The guide RNA matched more than one place','Cas9 was missing','No template was provided']}],rows:[{l:'The target gene was edited, and so was a second, similar gene.',a:['The guide RNA matched more than one place']},{l:'The team wanted a correction, but the gene was disabled.',a:['No template was provided']},{l:'The guide RNA reached the target, and no DNA was cut.',a:['Cas9 was missing']}],explain:'An edit at an unintended location is called an off-target effect. It is a key safety concern for CRISPR.'},
+  {type:'mc',prompt:'One patient has edited blood cells. Another person was edited as an embryo. Which statement is true?',o:['Both can pass the edit to their children','Neither can pass the edit to their children','Only the person edited as an embryo can pass it on','Only the patient with edited blood cells can pass it on'],a:2,e:'Editing body (somatic) cells affects only that patient. Embryo editing changes every cell, including eggs or sperm, so it can be inherited.'},
+  {type:'mc',prompt:'Why is editing a patient’s own stem cells such a promising strategy?',o:['Stem cells have no DNA that Cas9 could damage by mistake','They keep producing new cells that carry the correction','They can be taken from any donor without a match','They are naturally protected from every type of genetic disease'],a:1,e:'One treated stem cell can supply corrected cells for years. Because the cells are the patient’s own, the immune system accepts them.'},
+  {type:'short',prompt:'Compare traditional gene therapy with CRISPR-Cas9. Include what happens to the faulty gene and one advantage or risk of each.',model:'Traditional gene therapy uses a vector to add a working gene, and the faulty gene stays in the cell. It is better studied, but the new gene can land in the wrong place and the vector can trigger an immune response. CRISPR-Cas9 cuts the patient’s own gene at an exact spot so it can be disabled or corrected. It is more precise, but it can still cause off-target cuts.',pts:['Traditional: adds a gene and the faulty gene remains','CRISPR-Cas9: changes the patient’s own gene at a chosen location','Names an advantage or risk of traditional gene therapy','Names an advantage or risk of CRISPR-Cas9']},
+  {type:'short',prompt:'How could CRISPR-Cas9 change medicine in the next 20 years? Use one disease as an example.',model:'CRISPR-Cas9 could let doctors treat the cause of single-gene disorders and not only the symptoms. For example, a person with muscular dystrophy might receive one treatment that edits the dystrophin gene in muscle cells and slows or stops the disease, in place of a lifetime of symptom care.',pts:['Explains a change from treating symptoms to treating the cause','Names a specific genetic disease','Explains how the edit would help that patient']},
+  {type:'short',prompt:'Some people want to use gene editing to improve athletic performance (gene doping). Describe the ethical concern, who is affected, and one rule you would make.',model:'Gene doping is unfair to athletes who do not edit their genes, and it exposes healthy people to medical risks with no health benefit. It could also pressure young athletes to take those risks. One rule would be to allow gene editing only for treating disease, with testing in competitive sports.',pts:['States a clear concern','Explains who is affected and how','Proposes a specific rule that fits the concern']}
+ ]
+]}
+];
+const LVN=['Recall','Apply','Analyze'],UNSCORED=['vecbuild','match','crispr','ref'];
+LT.forEach((lt,li)=>lt.levels.forEach((qs,vi)=>{let n=0;qs.forEach((q,qi)=>{q.id=`${lt.key}-${vi}-${qi}`;if(!UNSCORED.includes(q.type))q.n=++n})}));
+
+/* ---------- scoring ---------- */
+const maxOf=q=>q.type==='table'?q.rows.reduce((s,r)=>s+r.a.length,0):1;
+function lvScore(li,vi){let s=0,m=0,done=0,tot=0;LT[li].levels[vi].forEach(q=>{if(!q.n)return;tot++;m+=maxOf(q);const r=S.r[q.id];if(r){done++;s+=r.score}});return{s,m,done,tot}}
+const ltScore=li=>[0,1,2].reduce((a,v)=>{const x=lvScore(li,v);return{s:a.s+x.s,m:a.m+x.m}},{s:0,m:0});
+const pct=x=>Math.round(x.s/x.m*100);
+
+/* ---------- nav ---------- */
+const main=document.getElementById('main'),nav=document.getElementById('ltnav');
+function go(v){S.view=v;save();render();try{history.replaceState(null,'','#'+v)}catch(e){}}
+function renderNav(){const all=LT.reduce((a,_,i)=>{const x=ltScore(i);return{s:a.s+x.s,m:a.m+x.m}},{s:0,m:0});
+  const tab=(v,k,n,x)=>`<button role="tab" aria-selected="${S.view===v}" data-v="${v}"><span class="ltk">${k}</span><span class="ltn">${n}</span><span class="meter"><i style="width:${pct(x)}%"></i></span></button>`;
+  nav.innerHTML=LT.map((lt,i)=>tab(lt.key,'LT'+(i+1),lt.title,ltScore(i))).join('')+tab('results','Report','My results',all);
+  nav.querySelectorAll('button').forEach(b=>b.onclick=()=>go(b.dataset.v))}
+function render(){renderNav();main.innerHTML='';if(S.view==='results')return renderResults();
+  const L=Math.max(0,LT.findIndex(l=>l.key===S.view)),lt=LT[L],vi=S.lvl[lt.key]||0;
+  main.insertAdjacentHTML('beforeend',`<div class="lthead"><div class="eyebrow">Learning target ${L+1}</div><h2>${lt.title}</h2><p>${lt.target}</p></div>`);
+  const lv=document.createElement('div');lv.className='lv';lv.setAttribute('role','tablist');lv.setAttribute('aria-label','Levels');
+  lv.innerHTML=LVN.map((n,i)=>{const x=lvScore(L,i);return`<button role="tab" aria-selected="${i===vi}" data-i="${i}">Level ${i+1}: ${n} <small>${x.done}/${x.tot}</small></button>`}).join('');
+  lv.querySelectorAll('button').forEach(b=>b.onclick=()=>{S.lvl[lt.key]=+b.dataset.i;save();render()});main.appendChild(lv);
+  const qs=document.createElement('div');qs.className='qs';main.appendChild(qs);
+  lt.levels[vi].forEach(q=>{const el=document.createElement('article');el.className='q';el.id='q-'+q.id;fill(el,q);qs.appendChild(el)});
+  if(vi<2||L<2){const nx=document.createElement('div');nx.className='row';nx.innerHTML=`<button class="btn ghost">${vi<2?`Go to Level ${vi+2}: ${LVN[vi+1]}`:`Go to LT${L+2}: ${LT[L+1].title}`}</button>`;
+    nx.firstChild.onclick=()=>{if(vi<2){S.lvl[lt.key]=vi+1;save();render()}else go(LT[L+1].key);scrollTo(0,0)};main.appendChild(nx)}}
+function refreshHead(){renderNav();const li=LT.findIndex(l=>l.key===S.view);if(li<0)return;main.querySelectorAll('.lv button').forEach(b=>{const x=lvScore(li,+b.dataset.i);b.querySelector('small').textContent=`${x.done}/${x.tot}`})}
+
+/* matching options never line up with their rows */
+function shuf(arr,key){if(arr.length<3)return arr;let h=2166136261;for(const c of key)h=Math.imul(h^c.charCodeAt(0),16777619)>>>0;
+  const rnd=()=>{h=Math.imul(h^(h>>>15),2246822507)>>>0;h=Math.imul(h^(h>>>13),3266489909)>>>0;return((h^=h>>>16)>>>0)/4294967296},a=arr.slice();
+  for(let t=0;t<20;t++){for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}if(a.every((v,i)=>v!==arr[i]))return a}
+  return arr.slice(1).concat(arr[0])}
+
+/* ---------- cards ---------- */
+const TL={mc:'Multiple choice',short:'Short answer',order:'Sequence',table:'Match',vecbuild:'Simulation',match:'Simulation',crispr:'Simulation'};
+function head(q){const r=S.r[q.id],m=maxOf(q);let st='';if(r){const ok=r.score===m;st=`<span class="qstat ${ok?'ok':'no'}">${m>1?`${r.score} of ${m} correct`:ok?'Correct':q.type==='short'?'Review again':'Not yet'}</span>`}
+  return`<div class="qhead">${q.n?`<span class="qnum">Q${q.n}</span>`:''}<span class="qtype">${TL[q.type]}</span>${st}</div><p class="prompt">${q.prompt}</p>${q.fig?`<div class="fig">${q.fig}</div>`:''}`}
+const RETRY='<button class="btn ghost" data-retry>Try again</button>';
+function fill(el,q){const r=S.r[q.id],$=s=>el.querySelector(s),$$=s=>el.querySelectorAll(s);let b='';
+  if(q.type==='ref'){el.className='ref';el.innerHTML=REF;return}
+  if(q.type==='vecbuild'){el.innerHTML=head(q)+'<div data-sim></div>';return simBuild($('[data-sim]'))}
+  if(q.type==='match'){el.innerHTML=head(q)+'<div data-sim></div>';return simMatch($('[data-sim]'))}
+  if(q.type==='crispr'){el.innerHTML=head(q)+'<div data-sim></div>';return simCrispr($('[data-sim]'))}
+  const set=(score,v)=>{S.r[q.id]={score,v};save();fill(el,q);refreshHead()};
+  if(q.type==='mc')b=`<div class="opts">${q.o.map((o,i)=>`<button class="opt ${r?i===q.a?'right':i===r.v?'wrong':'':''}" data-i="${i}" ${r?'disabled':''}><span class="k">${'ABCD'[i]}</span><span>${o}</span></button>`).join('')}</div>`+(r?`<div class="fb" role="status"><b>${r.score?'Correct.':'Not quite.'}</b> ${q.e}</div><div class="row">${RETRY}</div>`:'');
+  if(q.type==='short'){b=`<textarea id="ta-${q.id}" aria-label="Your answer" placeholder="Type your answer here, then compare it with the model answer.">${esc(S.d[q.id]||'')}</textarea>`;
+    b+=S.rev[q.id]?`<div class="model"><h4>Model answer</h4><p style="margin:0">${q.model}</p><h4 style="margin-top:12px">Did your answer do these things?</h4><ul class="checks">${q.pts.map((p,i)=>`<li><label><input type="checkbox" ${(S.t[q.id]||[])[i]?'checked':''}> <span>${p}</span></label></li>`).join('')}</ul><div class="row">${r?RETRY:'<button class="btn" data-self="1">I got it</button><button class="btn ghost" data-self="0">I need to review this</button>'}</div></div>`:'<div class="row"><button class="btn" data-reveal>Compare with model answer</button></div>'}
+  if(q.type==='order'){const o=S.o[q.id]||(S.o[q.id]=q.seed.slice());
+    b=`<ol class="order">${o.map((it,p)=>`<li class="${r?it===p?'right':'wrong':''}"><span class="pos">${p+1}</span><span class="t">${q.items[it]}${r&&it!==p?`<span class="fix">Belongs in position ${it+1}</span>`:''}</span>${r?'':`<button class="mv" data-m="${p},-1" aria-label="Move up" ${p?'':'disabled'}>↑</button><button class="mv" data-m="${p},1" aria-label="Move down" ${p<o.length-1?'':'disabled'}>↓</button>`}</li>`).join('')}</ol><div class="row">${r?RETRY:'<button class="btn" data-check>Check order</button>'}</div>`}
+  if(q.type==='table'){const v=S.t[q.id]||[];
+    b=`<div class="tbl"><table><thead><tr><th></th>${q.cols.map(c=>`<th>${c.h}</th>`).join('')}</tr></thead><tbody>${q.rows.map((row,ri)=>`<tr><td>${row.l}</td>${q.cols.map((c,ci)=>{const val=(v[ri]||[])[ci]||'',ok=val===row.a[ci];return`<td><select data-r="${ri}" data-c="${ci}" class="${r?ok?'right':'wrong':''}" ${r?'disabled':''} aria-label="${esc(row.l)}"><option value="">Choose…</option>${shuf(c.o,q.id+'-'+ci).map(o=>`<option ${o===val?'selected':''}>${o}</option>`).join('')}</select>${r&&!ok?`<span class="fix">${row.a[ci]}</span>`:''}</td>`}).join('')}</tr>`).join('')}</tbody></table></div>${r&&q.explain?`<div class="fb">${q.explain}</div>`:''}<div class="row">${r?RETRY:'<button class="btn" data-check>Check</button>'}</div>`}
+  el.innerHTML=head(q)+b;
+  const rt=$('[data-retry]');if(rt)rt.onclick=()=>{delete S.r[q.id];if(q.type==='short')delete S.rev[q.id];save();fill(el,q);refreshHead()};
+  $$('.opt').forEach(o=>o.onclick=()=>{const i=+o.dataset.i;set(i===q.a?1:0,i)});
+  const c=$('[data-check]');
+  if(q.type==='short'){const ta=$('textarea');ta.oninput=()=>{S.d[q.id]=ta.value;save()};const rv=$('[data-reveal]');if(rv)rv.onclick=()=>{S.rev[q.id]=1;save();fill(el,q)};
+    $$('.checks input').forEach((x,i)=>x.onchange=()=>{(S.t[q.id]=S.t[q.id]||[])[i]=x.checked;save()});$$('[data-self]').forEach(x=>x.onclick=()=>set(+x.dataset.self))}
+  if(q.type==='order'){const o=S.o[q.id];$$('[data-m]').forEach(x=>x.onclick=()=>{const[p,d]=x.dataset.m.split(',').map(Number);[o[p],o[p+d]]=[o[p+d],o[p]];save();fill(el,q);const f=el.querySelector(`[data-m="${p+d},${d}"]`);if(f&&!f.disabled)f.focus()});if(c)c.onclick=()=>set(o.every((v,i)=>v===i)?1:0)}
+  if(q.type==='table'){$$('select').forEach(s=>s.onchange=()=>{const v=S.t[q.id]=S.t[q.id]||[],ri=+s.dataset.r;(v[ri]=v[ri]||[])[+s.dataset.c]=s.value;save()});if(c)c.onclick=()=>{const v=S.t[q.id]||[];set(q.rows.reduce((n,row,ri)=>n+row.a.filter((a,ci)=>(v[ri]||[])[ci]===a).length,0))}}
+}
+
+/* ---------- reference card ---------- */
+const VEC=[
+ {k:'Retrovirus',max:8000,div:1,non:0,im:'Low',ins:1},{k:'Lentivirus',max:8000,div:1,non:1,im:'Low',ins:1},
+ {k:'Adenovirus',max:7500,div:1,non:1,im:'Strong',ins:0},{k:'AAV',max:5000,div:1,non:1,im:'Low',ins:0,rare:1},
+ {k:'Herpes simplex virus',max:20000,nerve:1,im:'Moderate',ins:0},{k:'Liposome',max:1e9,div:1,non:1,poor:1,im:'Very low',ins:0}];
+const num=n=>n>1e8?'No set limit':n.toLocaleString('en-US');
+const REF=`<h3>What makes a good candidate?</h3><ul><li>One gene causes the disorder, and that gene is known.</li><li>There is no effective treatment now.</li><li>Adding a working copy of the gene would fix the problem.</li><li>A working gene can be delivered to the affected tissue.</li></ul>
+<h3>Vector reference</h3><div class="tbl"><table><thead><tr><th>Vector</th><th>Largest gene (base pairs)</th><th>Cells it enters</th><th>Immune response</th><th>Inserts DNA?</th></tr></thead><tbody>${VEC.map(v=>`<tr><td><b>${v.k}</b></td><td>${num(v.max)}</td><td>${v.nerve?'Nerve cells only':v.poor?'Most, but poorly':v.non?'Dividing and non-dividing':'Dividing only'}</td><td>${v.im}</td><td>${v.ins?'Yes, randomly':v.rare?'Rarely':'No'}</td></tr>`).join('')}</tbody></table></div><p class="note" style="margin:10px 0 0">AAV = adeno-associated virus. Sizes are approximate. You will have a table like this on the test.</p>`;
+
+/* ---------- simulation: build a vector ---------- */
+const VB=[
+ ['Start','A natural virus','The virus carries its own genes. Some let it replicate and cause disease.'],
+ ['Remove','Remove disease genes','Scientists take out the genes that let the virus replicate and build its protective coat. It can still enter cells, but it cannot make copies of itself.'],
+ ['Insert','Insert the working gene','The functional human gene goes into the empty space. The virus is now a vector.'],
+ ['Replicate','Grow it with a helper virus','The vector cannot replicate by itself. In a cell culture, a helper virus supplies the missing functions so many vectors can be made.'],
+ ['Collect','Collect the vectors','The new vectors are separated from the cells. Each one carries the working gene and none of the disease genes.'],
+ ['Test','Test on patient cells','The vector is added to cells from the patient that are growing in a lab. If it works, the cells make the functional protein.'],
+ ['Deliver','Give it to the patient','The vector is delivered to the affected tissue. For lungs, this could be an inhaled spray.']];
+function virus(x,y,s,st,col='var(--virus)'){let o=`<g transform="translate(${x} ${y}) scale(${s})">`;for(let i=0;i<12;i++){const a=i*Math.PI/6,c=Math.cos(a),n=Math.sin(a);o+=`<line x1="${c*54}" y1="${n*54}" x2="${c*68}" y2="${n*68}" stroke="${col}" stroke-width="4"/><circle cx="${c*70}" cy="${n*70}" r="6" fill="${col}"/>`}
+  o+=`<circle r="54" fill="var(--surface)" stroke="${col}" stroke-width="5"/><line x1="-40" x2="40" y1="0" y2="0" stroke="var(--line-strong)" stroke-width="8"/>`;
+  if(st===0)o+='<rect x="-34" y="-8" width="20" height="16" rx="3" fill="var(--bad)"/><rect x="10" y="-8" width="24" height="16" rx="3" fill="var(--bad)"/>';
+  if(st===1)o+='<g fill="var(--surface)" stroke="var(--bad)" stroke-width="2" stroke-dasharray="4 3"><rect x="-34" y="-8" width="20" height="16" rx="3"/><rect x="10" y="-8" width="24" height="16" rx="3"/></g>';
+  if(st===2)o+='<rect x="-30" y="-9" width="60" height="18" rx="4" fill="var(--gene)"/>';
+  return o+'</g>'}
+function vbFig(i){const T=(x,y,t,a='start')=>`<text x="${x}" y="${y}" text-anchor="${a}" font-size="17" fill="var(--ink)" font-family="var(--f-body)">${t}</text>`;let s='';
+  const cell=(x,y,r,lab,fill='var(--accent-soft)')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="var(--line-strong)" stroke-width="2"/>${lab||''}`;
+  const key=(y,c,t)=>`<rect x="430" y="${y-13}" width="22" height="16" rx="3" fill="${c}"/>${T(462,y,t)}`;
+  if(i===0)s=virus(250,125,1.25,0)+key(112,'var(--bad)','Disease-causing genes')+key(146,'var(--virus)','Viral coat');
+  if(i===1)s=virus(250,125,1.25,1)+T(430,112,'Disease genes removed')+T(430,140,'It can still enter cells.');
+  if(i===2)s=virus(250,125,1.25,2)+key(112,'var(--gene)','Working human gene')+T(430,146,'No disease genes');
+  if(i===3)s=cell(345,125,108)+virus(285,92,.42,2)+virus(400,150,.42,2)+virus(305,172,.42,2)+virus(388,78,.46,9,'var(--helper)')+T(490,82,'Helper virus')+`<line x1="430" x2="484" y1="77" y2="77" stroke="var(--helper)" stroke-width="2"/>`+T(222,130,'Cultured cell','end')+T(490,156,'Vector copies')+`<line x1="440" x2="484" y1="151" y2="151" stroke="var(--virus)" stroke-width="2"/>`;
+  if(i===4)s='<path d="M250 40h190M268 40v140q0 40 40 40h74q40 0 40-40V40" fill="none" stroke="var(--line-strong)" stroke-width="4"/>'+[[308,92],[384,92],[308,160],[384,160]].map(p=>virus(p[0],p[1],.38,2)).join('')+T(475,130,'Vectors, ready to test');
+  if(i===5)s=[190,345,500].map((x,k)=>cell(x,125,66,`<g fill="var(--gene)">${[[-22,18],[12,30],[26,-8],[-6,-26]].slice(0,k<2?4:3).map(p=>`<circle cx="${x+p[0]}" cy="${125+p[1]}" r="8"/>`).join('')}</g>`)).join('')+virus(268,50,.28,2)+virus(422,50,.28,2)+`<circle cx="236" cy="226" r="8" fill="var(--gene)"/>`+T(252,232,'Functional protein in patient cells');
+  if(i===6)s=`<g fill="none" stroke="var(--line-strong)" stroke-width="4"><path d="M350 26v62m0 0q-14 16-30 22m30-22q14 16 30 22"/></g><path d="M318 80q-70 12-78 120q0 26 34 22q44-6 48-30z" fill="var(--accent-soft)" stroke="var(--line-strong)" stroke-width="3"/><path d="M382 80q70 12 78 120q0 26-34 22q-44-6-48-30z" fill="var(--accent-soft)" stroke="var(--line-strong)" stroke-width="3"/>`+virus(290,160,.26,2)+virus(414,150,.26,2)+virus(350,34,.2,2)+T(490,130,'Lung cells receive')+T(490,154,'the working gene');
+  return`<svg viewBox="0 0 700 250" role="img" aria-label="${VB[i][1]}">${s}</svg>`}
+function simBuild(el){const i=S.sim.vb||0;
+  el.innerHTML=`<div class="stage">${VB.map((s,k)=>`<button data-k="${k}" aria-pressed="${k===i}">${k?k+'. ':''}${s[0]}</button>`).join('')}</div><div class="box">${vbFig(i)}</div><p class="desc" aria-live="polite"><b>${VB[i][1]}.</b> ${VB[i][2]}</p><div class="row"><button class="btn" data-n>${i<6?'Next step':'Start again'}</button>${i?'<button class="btn ghost" data-p>Back</button>':''}</div>`;
+  const to=(k,f)=>{S.sim.vb=k;save();simBuild(el);el.querySelector(f)?.focus({preventScroll:true})};
+  el.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>to(+b.dataset.k,`[data-k="${b.dataset.k}"]`));
+  el.querySelector('[data-n]').onclick=()=>to(i<6?i+1:0,'[data-n]');const p=el.querySelector('[data-p]');if(p)p.onclick=()=>to(i-1,'[data-n]')}
+
+/* ---------- simulation: vector matchmaker ---------- */
+const PT=[
+ {n:'Cystic fibrosis',size:4443,cell:'lung cells',d:0,t:'Lung cells rarely divide. The team wants a lasting effect and little inflammation.',best:['AAV','Lentivirus']},
+ {n:'Liver enzyme disorder (OTC)',size:1065,cell:'liver cells',d:0,t:'Adult liver cells rarely divide. The team wants to avoid inserting DNA at random places.',best:['AAV'],noins:1},
+ {n:'Beta thalassemia',size:444,cell:'blood stem cells',d:1,t:'These stem cells divide constantly. Every new blood cell must inherit the working gene.',best:['Lentivirus','Retrovirus']},
+ {n:'Neurofibromatosis type 1',size:8400,cell:'nerve tissue',d:0,nerve:1,t:'Tumors grow around nerves. The gene is large.',best:['Herpes simplex virus']},
+ {n:'Duchenne muscular dystrophy',size:11000,cell:'muscle cells',d:0,t:'Muscle fibers do not divide. The dystrophin gene’s coding sequence is one of the longest known.',best:[]}];
+function judge(p,v){const f=[];
+  const size=p.size<=v.max;f.push([size?'g':'b',size?'Fits':'Too big',`Gene size: ${num(p.size)} base pairs. ${v.k} limit: ${v.max>1e8?'none set':num(v.max)}.`]);
+  let en=v.nerve?!!p.nerve:p.d?!!v.div:!!v.non;
+  f.push(v.poor?['b','Poor',`Liposomes enter ${p.cell} much less effectively than viruses do.`]:en?['g','Enters',`${v.k} can enter ${p.cell}${v.nerve?'':p.d?', which divide':', which rarely divide'}.`]:['b','Blocked',v.nerve?`Herpes simplex virus targets the nervous system, not ${p.cell}.`:`Retroviruses enter only dividing cells. ${p.cell[0].toUpperCase()+p.cell.slice(1)} rarely divide.`]);
+  const last=v.ins||((v.rare||v.nerve)&&!p.d);
+  f.push(v.ins?[p.noins?'b':'g',p.noins?'Risk':'Lasts',p.noins?'It inserts DNA at random places, which this team wants to avoid.':'It inserts the gene into the genome, so the effect can last. Random insertion is still a risk.']:last?['g','Lasts',`It rarely inserts DNA, but the gene can stay active for a long time in cells that rarely divide.`]:['b','Fades',p.d?'The gene is not inserted, so it is lost as the cells divide.':'The gene is not inserted, and the effect tends to fade.']);
+  f.push([v.im==='Strong'?'b':v.im==='Moderate'?'m':'g',v.im,'Immune response to this vector.']);return f}
+function simMatch(el){const st=S.sim.mt||(S.sim.mt={p:0,v:0,won:[]}),p=PT[st.p],v=VEC[st.v],f=judge(p,v),win=p.best.includes(v.k);
+  if(win&&!st.won.includes(st.p)){st.won.push(st.p);save()}
+  el.innerHTML=`<div class="pick"><label>Patient<select id="mp">${PT.map((x,i)=>`<option value="${i}" ${i===st.p?'selected':''}>${x.n}${st.won.includes(i)?' ✓':''}</option>`).join('')}</select></label><label>Vector<select id="mv">${VEC.map((x,i)=>`<option value="${i}" ${i===st.v?'selected':''}>${x.k}</option>`).join('')}</select></label></div>
+  <div class="case"><b>${p.n}.</b> Target: ${p.cell}. Coding sequence: about ${num(p.size)} base pairs. ${p.t}</div><ul class="fits">${f.map(x=>`<li><span class="tag ${x[0]}">${x[1]}</span><span>${x[2]}</span></li>`).join('')}</ul>
+  <div class="fb" role="status"><b>${win?'Best match.':p.best.length?'Keep looking.':'No perfect match.'}</b> ${win?(p.best.length>1?`${p.best.join(' and ')} both work well for this patient.`:'This is the strongest choice for this patient.'):p.best.length?'At least one row above is a problem for this patient.':'No vector here works well. The gene is too big for most viruses, and the one that holds it targets nerve cells. Real scientists solved this by designing a shortened gene that fits inside AAV.'}</div>
+  <p class="note" style="margin:10px 0 0">Best matches found: ${st.won.length} of 4. One patient has no perfect match. Can you explain why?</p>`;
+  el.querySelector('#mp').onchange=e=>{st.p=+e.target.value;save();simMatch(el);el.querySelector('#mp').focus()};el.querySelector('#mv').onchange=e=>{st.v=+e.target.value;save();simMatch(el);el.querySelector('#mv').focus()}}
+
+/* ---------- simulation: CRISPR ---------- */
+const DNA='ACTCCTGTGGAGAAGTCT',MUT=7,CUT=8,COMP={A:'T',T:'A',G:'C',C:'G'};
+const GUIDES=[['GACAUUGCCA','n'],['CUCCUGUGGA','y'],['CUCGUCUGCA','n']];
+function simCrispr(el){const st=S.sim.cr||(S.sim.cr={g:-1,s:0,end:''}),ok=st.g>=0&&GUIDES[st.g][1]==='y';
+  const set=(o,f)=>{Object.assign(st,o);save();simCrispr(el);el.querySelector(f)?.focus({preventScroll:true})};
+  const fixed=st.end==='fix',del=st.end==='off',cut=st.s===2;
+  const cellF=(c,i,bot)=>{const b=fixed&&i===MUT?'A':DNA[i],k=i===MUT&&!del?fixed?'fixd':'mut':'';return del&&(i===7||i===8||i===6||i===9)?'<span class="b">–</span>':`<span class="b ${k}">${bot?COMP[b]:b}</span>`};
+  const strand=bot=>DNA.split('').map((c,i)=>(cut&&i===CUT?'<span class="cut"></span>':'')+cellF(c,i,bot)).join('');
+  const g=st.g>=0&&st.s<3?GUIDES[st.g][0]:'';
+  const gl=g?`<div class="st"><span class="e">Guide RNA</span>${DNA.split('').map((c,i)=>(cut&&i===CUT?'<span class="cut" style="border-color:transparent"></span>':'')+`<span class="b ${i>=1&&i<=10?'gd':''}">${i>=1&&i<=10?g[i-1]:''}</span>`).join('')}</div>`:'';
+  let msg='Pick a guide RNA. It should read the same as the top DNA strand around the mutation, with U in place of T. That means it can pair with the bottom strand.';
+  if(st.g>=0&&!ok)msg='<b>No match.</b> This guide does not pair with the target, so Cas9 has nothing to cut here. Compare the letters with the top strand and try another guide.';
+  if(ok&&st.s<2)msg='<b>Match.</b> The guide RNA pairs with the bottom strand and holds Cas9 in place. Now use Cas9.';
+  if(cut)msg='<b>Cut.</b> Cas9 cut both strands. Now the cell must repair the break. What do you want to happen?';
+  if(fixed)msg='<b>Gene repaired.</b> The cell copied the template and changed the red T back to A. The gene can make a working protein again. This is the repair strategy.';
+  if(del)msg='<b>Gene disabled.</b> With no template, the cell joined the ends and lost a few bases. The instructions are scrambled, so the protein is not made correctly. This is the disable strategy.';
+  el.innerHTML=`<div class="stage">${GUIDES.map((x,i)=>`<button data-g="${i}" aria-pressed="${i===st.g}" style="font-family:var(--f-mono)">Guide ${i+1}: ${x[0]}</button>`).join('')}</div>
+  <div class="box dna" tabindex="0" aria-label="DNA sequence">${gl}<div class="st"><span class="e">DNA, top</span>${strand(0)}</div><div class="st"><span class="e">DNA, bottom</span>${strand(1)}</div></div>
+  <p class="desc" aria-live="polite">${msg}</p><div class="row">${cut?'<button class="btn" data-end="fix">Add a template and repair</button><button class="btn" data-end="off">Close the cut without a template</button>':st.s<2?`<button class="btn" data-cut ${ok?'':'disabled'}>Cut with Cas9</button>`:''}${st.g>=0?'<button class="btn ghost" data-re>Reset</button>':''}</div>
+  <p class="note" style="margin:10px 0 0">Simplified model. Real guide RNAs match about 20 bases, and repairs do not work in every cell.</p>`;
+  el.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>set({g:+b.dataset.g,s:1,end:''},`[data-g="${b.dataset.g}"]`));
+  const c=el.querySelector('[data-cut]');if(c)c.onclick=()=>set({s:2},'[data-end]');el.querySelectorAll('[data-end]').forEach(b=>b.onclick=()=>set({s:3,end:b.dataset.end},'[data-re]'));
+  const r=el.querySelector('[data-re]');if(r)r.onclick=()=>set({g:-1,s:0,end:''},'[data-g]')}
+
+/* ---------- results ---------- */
+function renderResults(){const o=['1: Not yet','2: Getting there','3: I’ve got it','4: I could teach it'];
+  main.innerHTML=`<div class="lthead"><h2>My results</h2><p>Rate yourself on each learning target. Then copy your report into Google Classroom if your teacher asks for it.</p></div><div class="res"><div class="rescard"><label for="nm"><b>Your name</b></label><div class="row" style="margin-top:6px"><input type="text" id="nm" value="${esc(S.name)}" autocomplete="off" style="width:280px"></div></div>
+  ${LT.map((lt,li)=>{const rt=S.rate[lt.key]||{};return`<div class="rescard"><div class="eyebrow">Learning target ${li+1}</div><h3>${lt.title}</h3>${LVN.map((n,v)=>{const x=lvScore(li,v);return`<div class="lvrow"><span>${n}</span><span class="meter"><i style="width:${pct(x)}%"></i></span><span class="sc">${x.s}/${x.m}</span></div>`}).join('')}<div class="rates">${['before','after'].map(k=>`<label>Self-rating ${k} <select data-lt="${lt.key}" data-k="${k}"><option value="">Choose…</option>${o.map((t,i)=>`<option value="${i+1}" ${rt[k]==i+1?'selected':''}>${t}</option>`).join('')}</select></label>`).join('')}</div></div>`}).join('')}
+  <div class="rescard"><h3>Report</h3><pre class="out" id="out"></pre><div class="row"><button class="btn" id="cp">Copy report</button><span class="note" id="cpm" role="status"></span></div><div class="row" style="margin-top:20px"><button class="btn ghost" id="rs">Start over</button><span class="note" id="rsm"></span></div></div></div>`;
+  const $=s=>main.querySelector(s),out=$('#out');
+  const upd=()=>{out.textContent=`Gene Therapy Review (MI 2.2.1)\nName: ${S.name||'(not entered)'}\n`+LT.map((lt,li)=>{const rt=S.rate[lt.key]||{};return`\nLT${li+1} ${lt.title}\n`+LVN.map((n,v)=>{const x=lvScore(li,v);return`  ${n}: ${x.s} of ${x.m} answers correct (${x.done} of ${x.tot} questions done)`}).join('\n')+`\n  Self-rating: before ${rt.before||'-'}, after ${rt.after||'-'}\n`}).join('')};upd();
+  $('#nm').oninput=e=>{S.name=e.target.value;save();upd()};
+  main.querySelectorAll('.rates select').forEach(s=>s.onchange=()=>{(S.rate[s.dataset.lt]=S.rate[s.dataset.lt]||{})[s.dataset.k]=s.value;save();upd()});
+  $('#cp').onclick=()=>{const m=$('#cpm'),sel=()=>{const r=document.createRange();r.selectNodeContents(out);const s=getSelection();s.removeAllRanges();s.addRange(r);m.textContent='Selected. Press Ctrl+C to copy.'};try{navigator.clipboard.writeText(out.textContent).then(()=>m.textContent='Copied.',sel)}catch(e){sel()}};
+  let armed=false;$('#rs').onclick=e=>{if(!armed){armed=true;e.target.textContent='Click again to erase all answers';$('#rsm').textContent='This clears every answer saved on this device.';return}S=fresh();save();go('lt1')}}
+
+/* ---------- boot ---------- */
+const VIEWS=['lt1','lt2','lt3','results'],fromHash=()=>{const h=location.hash.slice(1);if(VIEWS.includes(h))S.view=h};
+addEventListener('hashchange',()=>{fromHash();render()});fromHash();render();
+</script>
+</body>
+</html>
